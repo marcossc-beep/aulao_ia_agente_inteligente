@@ -1,0 +1,8 @@
+###
+
+POST http://localhost:3000/ia
+Content-Type: application/json
+
+{
+    "prompt": "Faz uma piada"
+}

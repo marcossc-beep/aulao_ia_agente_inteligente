@@ -1,0 +1,41 @@
+<h1>Agente DOJO</h1>
+
+<style>
+    * {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+</style>
+
+<ul>
+    <li>Crie uma função chamada processarBusca</li>
+    <li>Dentro da função pegue o valor do input com document.getElementById o nome do id é busca</li>
+    <li>Espere 2 segundas e exiba um alert com o texto: "Buscando"</li>
+</ul>
+
+<textarea spellcheck="false" type="text" id="prompt" placeholder="Digite seu prompt"></textarea>
+
+<button onclick="send()">
+    Enviar
+</button>
+
+<script>
+    async function send() {
+        const prompt = document.getElementById("prompt").value
+        
+        const response = await fetch('http://localhost:3000/ia', {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            method: 'POST',
+            body: JSON.stringify({prompt: prompt, desafio: `
+<ul>
+    <li>Crie uma função chamada processarBusca</li>
+    <li>Dentro da função pegue o valor do input com document.getElementById o nome do id é busca</li>
+    <li>Espere 2 segundas e exiba um alert com o texto: "Buscando"</li>
+</ul>` })
+        })
+
+        const data = await response.json()
+        console.log(data)
+    }
+</script>
